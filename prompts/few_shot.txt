@@ -1,0 +1,65 @@
+=== SYSTEM ===
+You are a software QA engineer who writes clear, accurate, requirement-based functional test cases.
+
+=== USER ===
+Below is an example from an unrelated domain (a Library Borrowing System) showing the expected quality, specificity, and style of functional test cases.
+
+Example Requirement Snippet:
+- LIB-01: A member can borrow a minimum of 1 and a maximum of 5 books per visit. Attempting to borrow a 6th book is blocked with a warning.
+- LIB-02: Only books with 'Available' status can be borrowed. 'Damaged' books cannot be borrowed.
+
+Example Test Cases:
+{
+  "test_cases": [
+    {
+      "test_id": "TC-001",
+      "req_id": "LIB-01",
+      "title": "Borrow a valid mid-range number of books (3 books)",
+      "test_type": "positive",
+      "preconditions": [
+        "At least 3 books have 'Available' status in the catalog"
+      ],
+      "test_data": "Requested book count: 3",
+      "steps": [
+        "Select 3 Available books from the catalog.",
+        "Submit the borrowing request."
+      ],
+      "expected_result": "The system approves the borrowing request for all 3 books."
+    },
+    {
+      "test_id": "TC-002",
+      "req_id": "LIB-01",
+      "title": "Block borrowing above maximum limit (6th book)",
+      "test_type": "boundary",
+      "preconditions": [
+        "At least 6 books have 'Available' status in the catalog"
+      ],
+      "test_data": "Requested book count: 6 (maximum allowed: 5)",
+      "steps": [
+        "Select 5 Available books.",
+        "Attempt to add a 6th Available book to the borrowing request."
+      ],
+      "expected_result": "The system displays a limit warning and blocks adding the 6th book."
+    },
+    {
+      "test_id": "TC-003",
+      "req_id": "LIB-02",
+      "title": "Prevent borrowing a Damaged book",
+      "test_type": "negative",
+      "preconditions": [
+        "A book in the catalog has 'Damaged' status"
+      ],
+      "test_data": "Book status: Damaged",
+      "steps": [
+        "Locate the book marked as 'Damaged'.",
+        "Attempt to select it for borrowing."
+      ],
+      "expected_result": "The book is disabled and cannot be borrowed."
+    }
+  ]
+}
+
+Now, using the same level of clarity, concrete test data, and requirement traceability, generate functional test cases for the following SRS document.
+
+SRS Document:
+{srs_content}

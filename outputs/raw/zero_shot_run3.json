@@ -1,0 +1,249 @@
+{
+  "experiment": {
+    "strategy": "zero_shot",
+    "run": 3,
+    "test_case_count": 15,
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 0.3,
+    "prompt_tokens": 1663,
+    "completion_tokens": 1388,
+    "total_tokens": 3051,
+    "latency_seconds": 15.441,
+    "timestamp_utc": "2026-12-16T11:48:51.108631+00:00"
+  },
+  "test_cases": [
+    {
+      "test_id": "TC-001",
+      "req_id": "REQ-01",
+      "title": "Select Maximum Seats",
+      "test_type": "positive",
+      "preconditions": [
+        "User is on the seat selection page.",
+        "User has not selected any seats yet."
+      ],
+      "test_data": "Selected seats: 6",
+      "steps": [
+        "Select 6 seats on the seating map.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "User proceeds to the next step without any warning."
+    },
+    {
+      "test_id": "TC-002",
+      "req_id": "REQ-01",
+      "title": "Select More Than Maximum Seats",
+      "test_type": "negative",
+      "preconditions": [
+        "User is on the seat selection page.",
+        "User has selected 6 seats."
+      ],
+      "test_data": "Attempting to select a 7th seat",
+      "steps": [
+        "Select 7 seats on the seating map.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "System displays warning: 'A maximum of 6 tickets can be selected per transaction.'"
+    },
+    {
+      "test_id": "TC-003",
+      "req_id": "REQ-02",
+      "title": "Select Available Seat",
+      "test_type": "positive",
+      "preconditions": [
+        "User is on the seat selection page.",
+        "Seats are available for selection."
+      ],
+      "test_data": "Selected seat: A1 (Available)",
+      "steps": [
+        "Select seat A1.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "User proceeds to the next step without any warning."
+    },
+    {
+      "test_id": "TC-004",
+      "req_id": "REQ-02",
+      "title": "Select Booked Seat",
+      "test_type": "negative",
+      "preconditions": [
+        "User is on the seat selection page.",
+        "Seat A1 is booked."
+      ],
+      "test_data": "Attempting to select seat A1 (Booked)",
+      "steps": [
+        "Select seat A1.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "Seat A1 is disabled and cannot be selected."
+    },
+    {
+      "test_id": "TC-005",
+      "req_id": "REQ-03",
+      "title": "Leave Isolated Empty Seat",
+      "test_type": "negative",
+      "preconditions": [
+        "User is on the seat selection page.",
+        "Seats A1 (Booked) and A3 (Available) are in the same row."
+      ],
+      "test_data": "Selected seats: A3 (Available) leaving A2 empty",
+      "steps": [
+        "Select seat A3.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "System displays warning: 'Your selection leaves a single isolated empty seat in the row.'"
+    },
+    {
+      "test_id": "TC-006",
+      "req_id": "REQ-04",
+      "title": "Confirm Booking Within Timeout",
+      "test_type": "positive",
+      "preconditions": [
+        "User has selected seats and they are reserved.",
+        "User is within the 10-minute window."
+      ],
+      "test_data": "Booking confirmation within 10 minutes",
+      "steps": [
+        "Click on the 'Confirm Booking' button."
+      ],
+      "expected_result": "Booking is confirmed and seats remain reserved."
+    },
+    {
+      "test_id": "TC-007",
+      "req_id": "REQ-04",
+      "title": "Timeout on Reservation",
+      "test_type": "negative",
+      "preconditions": [
+        "User has selected seats and they are reserved.",
+        "10 minutes have passed since selection."
+      ],
+      "test_data": "Attempting to confirm booking after 10 minutes",
+      "steps": [
+        "Click on the 'Confirm Booking' button."
+      ],
+      "expected_result": "System displays timeout message and seats revert to Available."
+    },
+    {
+      "test_id": "TC-008",
+      "req_id": "REQ-05",
+      "title": "Valid Age for 7+ Movie",
+      "test_type": "positive",
+      "preconditions": [
+        "User is on the booking page for a 7+ movie."
+      ],
+      "test_data": "Age: 7",
+      "steps": [
+        "Enter age as 7.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "Booking is permitted."
+    },
+    {
+      "test_id": "TC-009",
+      "req_id": "REQ-05",
+      "title": "Invalid Age for 13+ Movie",
+      "test_type": "negative",
+      "preconditions": [
+        "User is on the booking page for a 13+ movie."
+      ],
+      "test_data": "Age: 12",
+      "steps": [
+        "Enter age as 12.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "System displays age restriction warning and blocks booking."
+    },
+    {
+      "test_id": "TC-010",
+      "req_id": "REQ-06",
+      "title": "Valid Student ID for Discount",
+      "test_type": "positive",
+      "preconditions": [
+        "User is on the booking page and selects Student ticket type."
+      ],
+      "test_data": "Student ID: 18123456",
+      "steps": [
+        "Enter student ID as 18123456.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "25% discount applied, ticket price is 150 TRY."
+    },
+    {
+      "test_id": "TC-011",
+      "req_id": "REQ-06",
+      "title": "Invalid Student ID for Discount",
+      "test_type": "negative",
+      "preconditions": [
+        "User is on the booking page and selects Student ticket type."
+      ],
+      "test_data": "Student ID: 17123456",
+      "steps": [
+        "Enter student ID as 17123456.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "No discount applied, system displays validation error."
+    },
+    {
+      "test_id": "TC-012",
+      "req_id": "REQ-07",
+      "title": "VIP Seat Pricing Without Discount",
+      "test_type": "positive",
+      "preconditions": [
+        "User is on the booking page and selects VIP seat."
+      ],
+      "test_data": "Student ID: 18123456",
+      "steps": [
+        "Select VIP seat and enter student ID as 18123456.",
+        "Click on the 'Next' button."
+      ],
+      "expected_result": "Ticket price remains 300 TRY, no discount applied."
+    },
+    {
+      "test_id": "TC-013",
+      "req_id": "REQ-08",
+      "title": "Valid Contact Information for Booking Confirmation",
+      "test_type": "positive",
+      "preconditions": [
+        "User has selected seats and is on the confirmation page."
+      ],
+      "test_data": "Email: user@example.com, Phone: 5321234567",
+      "steps": [
+        "Enter email as user@example.com.",
+        "Enter phone as 5321234567.",
+        "Click on the 'Confirm Booking' button."
+      ],
+      "expected_result": "Booking is confirmed and a unique confirmation code is displayed."
+    },
+    {
+      "test_id": "TC-014",
+      "req_id": "REQ-08",
+      "title": "Invalid Email for Booking Confirmation",
+      "test_type": "negative",
+      "preconditions": [
+        "User has selected seats and is on the confirmation page."
+      ],
+      "test_data": "Email: user@.com, Phone: 5321234567",
+      "steps": [
+        "Enter email as user@.com.",
+        "Enter phone as 5321234567.",
+        "Click on the 'Confirm Booking' button."
+      ],
+      "expected_result": "Confirmation is blocked and a validation error is shown for email."
+    },
+    {
+      "test_id": "TC-015",
+      "req_id": "REQ-08",
+      "title": "Invalid Phone Number for Booking Confirmation",
+      "test_type": "negative",
+      "preconditions": [
+        "User has selected seats and is on the confirmation page."
+      ],
+      "test_data": "Email: user@example.com, Phone: 1234567890",
+      "steps": [
+        "Enter email as user@example.com.",
+        "Enter phone as 1234567890.",
+        "Click on the 'Confirm Booking' button."
+      ],
+      "expected_result": "Confirmation is blocked and a validation error is shown for phone number."
+    }
+  ]
+}

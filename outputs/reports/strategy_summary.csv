@@ -1,0 +1,4 @@
+﻿strategy,runs,total_test_cases,avg_test_cases,std_test_cases,cv_test_cases_pct,avg_req_coverage_pct,req_jaccard_repeatability_pct,avg_positive_pct,avg_negative_pct,avg_boundary_pct,total_auto_flagged,auto_flagged_rate_pct,total_rule_signals,avg_total_tokens,avg_latency_sec,total_cost_usd
+zero_shot,3,49,16.33,1.15,7.1,100.0,100.0,46.9,53.1,0.0,0,0.0,0,3060.0,16.52,0.00326
+few_shot,3,38,12.67,1.53,12.1,100.0,100.0,34.3,57.7,8.0,6,15.8,0,3915.7,18.83,0.0041
+structured_istqb,3,58,19.33,2.08,10.8,100.0,100.0,41.4,58.6,0.0,0,0.0,0,4188.3,24.18,0.00479

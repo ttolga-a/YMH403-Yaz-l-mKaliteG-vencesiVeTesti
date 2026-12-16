@@ -1,0 +1,21 @@
+﻿test_id,req_id,title,test_type,preconditions,test_data,steps,expected_result
+TC-001,REQ-01,Select minimum ticket quantity,positive,,Ticket count: 1,1. Select 1 seat. | 2. Proceed to the next step.,User can proceed to the next step.
+TC-002,REQ-01,Select maximum ticket quantity,positive,,Ticket count: 6,1. Select 6 seats. | 2. Proceed to the next step.,User can proceed to the next step.
+TC-003,REQ-01,Attempt to select zero tickets,negative,,Ticket count: 0,1. Select 0 seats. | 2. Attempt to proceed to the next step.,User cannot proceed; error message displayed.
+TC-004,REQ-01,Attempt to select more than maximum tickets,negative,,Ticket count: 7,1. Select 7 seats. | 2. Attempt to proceed to the next step.,User receives warning: 'A maximum of 6 tickets can be selected per transaction.'
+TC-005,REQ-02,Select available seat,positive,,Seat status: Available,1. Select an available seat. | 2. Proceed to the next step.,User can proceed to the next step.
+TC-006,REQ-02,Attempt to select booked seat,negative,,Seat status: Booked,1. Select a booked seat.,Seat is disabled and cannot be selected.
+TC-007,REQ-02,Attempt to select reserved seat,negative,,Seat status: Reserved,1. Select a reserved seat.,Seat is disabled and cannot be selected.
+TC-008,REQ-02,Attempt to select out of order seat,negative,,Seat status: Out of Order,1. Select an out of order seat.,Seat is disabled and cannot be selected.
+TC-009,REQ-03,Select seats with no isolated empty seat,positive,,"Selected seats: A1, A2, A3 (A1 is Booked)","1. Select A1 (Booked), A2 (Available), A3 (Available).",User can proceed to the next step.
+TC-010,REQ-03,Attempt to leave isolated empty seat,negative,,"Selected seats: A1 (Booked), A2 (Available), A4 (Available)","1. Select A1 (Booked), A2 (Available), A4 (Available).",User receives warning: 'Your selection leaves a single isolated empty seat in the row.'
+TC-011,REQ-04,Confirm booking within reservation timeout,positive,,Time until confirmation: 9 minutes 59 seconds,1. Select seats and hold them for 9 minutes 59 seconds. | 2. Confirm booking.,Booking is successful.
+TC-012,REQ-04,Attempt to confirm booking after reservation timeout,negative,,Time until confirmation: 10 minutes 1 second,1. Select seats and hold them for 10 minutes 1 second. | 2. Attempt to confirm booking.,User receives timeout message and seats revert to Available.
+TC-013,REQ-05,Book ticket for age-restricted movie with valid age,positive,,"Movie rating: 18+, Ticket holder age: 18",1. Select an 18+ movie. | 2. Enter age as 18. | 3. Proceed to booking.,Booking is permitted.
+TC-014,REQ-05,Attempt to book ticket for age-restricted movie with invalid age,negative,,"Movie rating: 18+, Ticket holder age: 17",1. Select an 18+ movie. | 2. Enter age as 17. | 3. Proceed to booking.,User receives age restriction warning and booking is blocked.
+TC-015,REQ-06,Book ticket with valid student ID for discount,positive,,Student ID: 18123456,1. Select Standard seat. | 2. Enter valid student ID. | 3. Proceed to booking.,Booking is successful with a price of 150 TRY.
+TC-016,REQ-06,Attempt to book ticket with invalid student ID,negative,,Student ID: 17123456,1. Select Standard seat. | 2. Enter invalid student ID. | 3. Proceed to booking.,User receives validation error and no discount is applied.
+TC-017,REQ-07,Book VIP seat with student ID,negative,,"VIP seat selected, Student ID: 18123456",1. Select VIP seat. | 2. Enter valid student ID. | 3. Proceed to booking.,Booking is successful with a price of 300 TRY; no discount applied.
+TC-018,REQ-08,Confirm booking with valid contact information,positive,,"Email: user@example.com, Phone: 5321234567",1. Enter valid email address. | 2. Enter valid mobile phone number. | 3. Confirm booking.,Booking is confirmed and a unique confirmation code is displayed.
+TC-019,REQ-08,Attempt to confirm booking with invalid email,negative,,"Email: user@.com, Phone: 5321234567",1. Enter invalid email address. | 2. Enter valid mobile phone number. | 3. Attempt to confirm booking.,User receives validation error and booking is blocked.
+TC-020,REQ-08,Attempt to confirm booking with invalid phone number,negative,,"Email: user@example.com, Phone: 1234567890",1. Enter valid email address. | 2. Enter invalid mobile phone number. | 3. Attempt to confirm booking.,User receives validation error and booking is blocked.

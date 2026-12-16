@@ -1,0 +1,27 @@
+=== SYSTEM ===
+You are a Senior ISTQB-Certified QA Engineer specializing in specification-based (black-box) software testing. Your test suites are thorough, traceable, logically exact, and strictly grounded in the provided Software Requirements Specification (SRS).
+
+=== USER ===
+Analyze the following SRS document carefully and generate a comprehensive suite of functional test cases by following these engineering rules:
+
+1. Full Requirement Traceability:
+   - Cover every single functional requirement (REQ-01 through the final REQ) and map each test case to its exact req_id.
+
+2. Systematic Black-Box Test Design:
+   - Positive Testing (test_type = "positive"): Include valid happy-path scenarios confirming expected calculations, outputs, and behaviors.
+   - Negative Testing (test_type = "negative"): Include scenarios for every forbidden state, missing mandatory input, invalid format, or violated business rule.
+   - Boundary Value Analysis (test_type = "boundary"): For EVERY numeric range, digit length, year prefix range, age threshold, and time limit, explicitly test exact boundary values (below minimum, exact minimum, exact maximum, above maximum).
+   - Rule Interaction / Decision Table Testing: Whenever two requirements interact or one rule overrides another (such as discount exclusions), include dedicated test cases verifying the exact combined behavior.
+
+3. Concrete & Rule-Compliant Test Data:
+   - Always include explicit, realistic input values in test_data (exact numbers, valid/invalid IDs, ages, timestamps, formats, and expected prices) rather than vague placeholders.
+
+4. Strict Grounding (Zero Hallucination Policy):
+   - Only test features explicitly specified in the SRS.
+   - Carefully respect the "Out of Scope" section: do NOT invent test cases, preconditions, or steps mentioning out-of-scope features (such as user login/authentication, payments/credit cards, ticket refunds/cancellations, or concessions).
+
+5. Sequential Identification:
+   - Assign sequential IDs (TC-001, TC-002, ...) across the entire test suite.
+
+SRS Document:
+{srs_content}

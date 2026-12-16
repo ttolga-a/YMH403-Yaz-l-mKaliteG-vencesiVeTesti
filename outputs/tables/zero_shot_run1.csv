@@ -1,0 +1,18 @@
+﻿test_id,req_id,title,test_type,preconditions,test_data,steps,expected_result
+TC-001,REQ-01,Validate minimum ticket selection,positive,,Selected seats: 1,1. Select 1 seat | 2. Attempt to proceed to the next step,User can proceed to the next step.
+TC-002,REQ-01,Validate maximum ticket selection,positive,,Selected seats: 6,1. Select 6 seats | 2. Attempt to proceed to the next step,User can proceed to the next step.
+TC-003,REQ-01,Validate ticket selection limit,negative,,Selected seats: 7,1. Select 7 seats | 2. Attempt to proceed to the next step,System displays warning 'A maximum of 6 tickets can be selected per transaction.' and blocks proceeding.
+TC-004,REQ-02,Validate seat availability,positive,,Selected seat status: Available,1. Select an Available seat | 2. Attempt to proceed to the next step,User can proceed to the next step.
+TC-005,REQ-02,Validate seat status restriction,negative,,Selected seat status: Booked,1. Select a Booked seat | 2. Attempt to proceed to the next step,System displays disabled status and blocks selection.
+TC-006,REQ-03,Validate isolated empty seat rule,negative,,"Selected seats: A1 (Booked), A3 (Selected)",1. Select A3 while A1 is Booked | 2. Attempt to proceed to the next step,System displays warning 'Your selection leaves a single isolated empty seat in the row.' and blocks proceeding.
+TC-007,REQ-03,Validate adjacent seat selection,positive,,"Selected seats: A1 (Available), A2 (Available)",1. Select A1 and A2 | 2. Attempt to proceed to the next step,User can proceed to the next step.
+TC-008,REQ-04,Validate seat reservation timeout,positive,,Seats reserved for 9 minutes,1. Select seats and wait for 9 minutes | 2. Confirm booking,Booking succeeds.
+TC-009,REQ-04,Validate seat reservation expiration,negative,,Seats reserved for 11 minutes,1. Select seats and wait for 11 minutes | 2. Attempt to confirm booking,System displays timeout message and seats revert to Available.
+TC-010,REQ-05,Validate age restriction for 7+ movie,negative,,Entered age: 6 for 7+ movie,1. Select a 7+ movie | 2. Enter age 6 | 3. Attempt to proceed to the next step,System displays age restriction warning and blocks proceeding.
+TC-011,REQ-05,Validate age restriction for 13+ movie,positive,,Entered age: 13 for 13+ movie,1. Select a 13+ movie | 2. Enter age 13 | 3. Attempt to proceed to the next step,User can proceed to the next step.
+TC-012,REQ-06,Validate valid student ID for discount,positive,,Student ID: 18123456,1. Select Student ticket type | 2. Enter valid student ID | 3. Attempt to confirm booking,"25% discount applied, ticket price is 150 TRY."
+TC-013,REQ-06,Validate invalid student ID for discount,negative,,Student ID: 17123456,1. Select Student ticket type | 2. Enter invalid student ID | 3. Attempt to confirm booking,"No discount applied, system displays validation error."
+TC-014,REQ-07,Validate VIP seat pricing without discount,positive,,"Selected VIP seat, Student ID: 18123456",1. Select VIP seat | 2. Enter valid student ID | 3. Attempt to confirm booking,"Ticket price remains 300 TRY, no discount applied."
+TC-015,REQ-08,Validate contact information for booking confirmation,positive,,"Email: user@example.com, Phone: 5321234567",1. Enter valid email and phone number | 2. Confirm booking,"Booking confirmed, unique confirmation code generated."
+TC-016,REQ-08,Validate invalid email format,negative,,"Email: user@example, Phone: 5321234567",1. Enter invalid email and valid phone number | 2. Attempt to confirm booking,System displays validation error for email.
+TC-017,REQ-08,Validate invalid phone number format,negative,,"Email: user@example.com, Phone: 1234567890",1. Enter valid email and invalid phone number | 2. Attempt to confirm booking,System displays validation error for phone number.

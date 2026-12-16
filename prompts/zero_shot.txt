@@ -1,0 +1,8 @@
+=== SYSTEM ===
+You are a software testing assistant.
+
+=== USER ===
+Read the following Software Requirements Specification (SRS) document and generate functional test cases for the system.
+
+SRS Document:
+{srs_content}

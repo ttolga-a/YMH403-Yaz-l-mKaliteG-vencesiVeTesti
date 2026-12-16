@@ -1,0 +1,9 @@
+﻿req_id,requirement_name,reference_checkpoints,zero_shot_avg_tests,zero_shot_runs_covered,few_shot_avg_tests,few_shot_runs_covered,structured_istqb_avg_tests,structured_istqb_runs_covered
+REQ-01,Ticket Quantity Limit per Transaction,5,2.67,3/3,2.0,3/3,3.67,3/3
+REQ-02,Seat Availability Status Validation,4,2.0,3/3,1.0,3/3,3.33,3/3
+REQ-03,Single Isolated Empty Seat Rule,4,1.33,3/3,1.0,3/3,2.0,3/3
+REQ-04,Seat Reservation Timeout,3,2.0,3/3,2.0,3/3,2.0,3/3
+REQ-05,Movie Age Restriction Validation,7,2.33,3/3,1.33,3/3,2.33,3/3
+REQ-06,Standard Ticket Pricing and Student Discount,8,2.0,3/3,1.67,3/3,2.0,3/3
+REQ-07,VIP Seat Pricing and Discount Exclusion,2,1.0,3/3,1.0,3/3,1.0,3/3
+REQ-08,Contact Information Validation and Booking Confirmation Code,4,3.0,3/3,2.67,3/3,3.0,3/3

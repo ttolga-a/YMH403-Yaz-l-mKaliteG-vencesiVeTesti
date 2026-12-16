@@ -1,0 +1,301 @@
+{
+  "system_name": "CineTicket — Online Cinema Ticket Booking and Seat Selection Module",
+  "total_requirements": 8,
+  "out_of_scope_keywords": [
+    "credit card",
+    "debit card",
+    "payment",
+    "cvv",
+    "checkout payment",
+    "login",
+    "log in",
+    "logged in",
+    "sign in",
+    "sign up",
+    "register",
+    "password",
+    "profile",
+    "refund",
+    "cancel ticket",
+    "cancellation",
+    "reschedule",
+    "popcorn",
+    "beverage",
+    "snack",
+    "concession",
+    "loyalty",
+    "reward points"
+  ],
+  "requirements": [
+    {
+      "req_id": "REQ-01",
+      "name": "Ticket Quantity Limit per Transaction",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-01-1",
+          "test_type": "boundary",
+          "description": "Attempt to proceed with 0 seats selected is blocked",
+          "key_values": ["0 seats"]
+        },
+        {
+          "ref_id": "REF-01-2",
+          "test_type": "boundary",
+          "description": "Select minimum valid quantity (1 seat) and proceed",
+          "key_values": ["1 seat"]
+        },
+        {
+          "ref_id": "REF-01-3",
+          "test_type": "positive",
+          "description": "Select mid-range valid quantity (e.g., 3 seats) and proceed",
+          "key_values": ["2-5 seats"]
+        },
+        {
+          "ref_id": "REF-01-4",
+          "test_type": "boundary",
+          "description": "Select maximum valid quantity (6 seats) and proceed",
+          "key_values": ["6 seats"]
+        },
+        {
+          "ref_id": "REF-01-5",
+          "test_type": "boundary",
+          "description": "Attempt to select a 7th seat displays warning and is blocked",
+          "key_values": ["7 seats"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-02",
+      "name": "Seat Availability Status Validation",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-02-1",
+          "test_type": "positive",
+          "description": "Selecting an Available seat succeeds",
+          "key_values": ["Available"]
+        },
+        {
+          "ref_id": "REF-02-2",
+          "test_type": "negative",
+          "description": "Selecting a Booked seat is blocked",
+          "key_values": ["Booked"]
+        },
+        {
+          "ref_id": "REF-02-3",
+          "test_type": "negative",
+          "description": "Selecting a Reserved seat is blocked",
+          "key_values": ["Reserved"]
+        },
+        {
+          "ref_id": "REF-02-4",
+          "test_type": "negative",
+          "description": "Selecting an Out of Order seat is blocked",
+          "key_values": ["Out of Order"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-03",
+      "name": "Single Isolated Empty Seat Rule",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-03-1",
+          "test_type": "positive",
+          "description": "Selecting a seat adjacent to a Booked/Reserved seat or row edge (0 empty seats) is permitted",
+          "key_values": ["0 empty seats", "adjacent"]
+        },
+        {
+          "ref_id": "REF-03-2",
+          "test_type": "boundary",
+          "description": "Selecting a seat leaving 2 empty seats next to a Booked/Reserved seat or row edge is permitted",
+          "key_values": ["2 empty seats"]
+        },
+        {
+          "ref_id": "REF-03-3",
+          "test_type": "negative",
+          "description": "Leaving exactly 1 isolated empty seat between selected seat and a Booked/Reserved seat is blocked",
+          "key_values": ["1 empty seat", "Booked/Reserved"]
+        },
+        {
+          "ref_id": "REF-03-4",
+          "test_type": "negative",
+          "description": "Leaving exactly 1 isolated empty seat between selected seat and row edge is blocked",
+          "key_values": ["1 empty seat", "row edge"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-04",
+      "name": "Seat Reservation Timeout",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-04-1",
+          "test_type": "positive",
+          "description": "Confirming booking within 10 minutes (e.g., 5 minutes) succeeds",
+          "key_values": ["< 10 minutes"]
+        },
+        {
+          "ref_id": "REF-04-2",
+          "test_type": "boundary",
+          "description": "Confirming booking at exact 10 minutes 00 seconds boundary succeeds",
+          "key_values": ["10:00", "10 minutes 00 seconds"]
+        },
+        {
+          "ref_id": "REF-04-3",
+          "test_type": "boundary",
+          "description": "Exceeding 10 minutes (e.g., 10 minutes 01 seconds) cancels reservation and reverts seats to Available",
+          "key_values": ["10:01", "> 10 minutes", "Available"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-05",
+      "name": "Movie Age Restriction Validation",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-05-1",
+          "test_type": "positive",
+          "description": "Booking a General Audience movie does not request age input",
+          "key_values": ["General Audience"]
+        },
+        {
+          "ref_id": "REF-05-2",
+          "test_type": "boundary",
+          "description": "Age 6 for a 7+ movie is blocked",
+          "key_values": ["7+", "age 6"]
+        },
+        {
+          "ref_id": "REF-05-3",
+          "test_type": "boundary",
+          "description": "Age 7 for a 7+ movie is permitted",
+          "key_values": ["7+", "age 7"]
+        },
+        {
+          "ref_id": "REF-05-4",
+          "test_type": "boundary",
+          "description": "Age 12 for a 13+ movie is blocked",
+          "key_values": ["13+", "age 12"]
+        },
+        {
+          "ref_id": "REF-05-5",
+          "test_type": "boundary",
+          "description": "Age 13 for a 13+ movie is permitted",
+          "key_values": ["13+", "age 13"]
+        },
+        {
+          "ref_id": "REF-05-6",
+          "test_type": "boundary",
+          "description": "Age 17 for an 18+ movie is blocked",
+          "key_values": ["18+", "age 17"]
+        },
+        {
+          "ref_id": "REF-05-7",
+          "test_type": "boundary",
+          "description": "Age 18 for an 18+ movie is permitted",
+          "key_values": ["18+", "age 18"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-06",
+      "name": "Standard Ticket Pricing and Student Discount",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-06-1",
+          "test_type": "positive",
+          "description": "Standard seat with Regular ticket costs 200 TRY",
+          "key_values": ["Standard", "200 TRY"]
+        },
+        {
+          "ref_id": "REF-06-2",
+          "test_type": "boundary",
+          "description": "Standard seat with valid 8-digit Student ID at lower year prefix boundary (18******) applies 25% discount (150 TRY)",
+          "key_values": ["18", "8 digits", "150 TRY"]
+        },
+        {
+          "ref_id": "REF-06-3",
+          "test_type": "boundary",
+          "description": "Standard seat with valid 8-digit Student ID at upper year prefix boundary (26******) applies 25% discount (150 TRY)",
+          "key_values": ["26", "8 digits", "150 TRY"]
+        },
+        {
+          "ref_id": "REF-06-4",
+          "test_type": "boundary",
+          "description": "Student ID with year prefix below range (17******) is rejected with no discount",
+          "key_values": ["17"]
+        },
+        {
+          "ref_id": "REF-06-5",
+          "test_type": "boundary",
+          "description": "Student ID with year prefix above range (27******) is rejected with no discount",
+          "key_values": ["27"]
+        },
+        {
+          "ref_id": "REF-06-6",
+          "test_type": "boundary",
+          "description": "Student ID with 7 digits (too short) is rejected with no discount",
+          "key_values": ["7 digits"]
+        },
+        {
+          "ref_id": "REF-06-7",
+          "test_type": "boundary",
+          "description": "Student ID with 9 digits (too long) is rejected with no discount",
+          "key_values": ["9 digits"]
+        },
+        {
+          "ref_id": "REF-06-8",
+          "test_type": "negative",
+          "description": "Student ID containing non-numeric characters or left blank is rejected with no discount",
+          "key_values": ["non-numeric", "blank"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-07",
+      "name": "VIP Seat Pricing and Discount Exclusion",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-07-1",
+          "test_type": "positive",
+          "description": "VIP seat with Regular ticket costs 300 TRY",
+          "key_values": ["VIP", "300 TRY"]
+        },
+        {
+          "ref_id": "REF-07-2",
+          "test_type": "negative",
+          "description": "VIP seat with Student ticket and valid student ID still costs full 300 TRY (no discount)",
+          "key_values": ["VIP", "Student", "300 TRY", "no discount"]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-08",
+      "name": "Contact Information Validation and Booking Confirmation Code",
+      "expected_scenarios": [
+        {
+          "ref_id": "REF-08-1",
+          "test_type": "positive",
+          "description": "Valid email and valid 10-digit phone starting with 5 confirm booking and generate 6-char uppercase alphanumeric code",
+          "key_values": ["valid email", "5XXXXXXXXX", "6-character alphanumeric"]
+        },
+        {
+          "ref_id": "REF-08-2",
+          "test_type": "negative",
+          "description": "Invalid or missing email address blocks confirmation with error",
+          "key_values": ["invalid email", "blank email"]
+        },
+        {
+          "ref_id": "REF-08-3",
+          "test_type": "negative",
+          "description": "Phone number starting with 0 or non-5 digit blocks confirmation with error",
+          "key_values": ["leading 0", "not starting with 5"]
+        },
+        {
+          "ref_id": "REF-08-4",
+          "test_type": "boundary",
+          "description": "Phone number with 9 or 11 digits blocks confirmation with error",
+          "key_values": ["9 digits", "11 digits"]
+        }
+      ]
+    }
+  ]
+}
